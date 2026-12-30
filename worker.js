@@ -147,7 +147,7 @@
 // roster_check ($1 per member checked, hard gate; check_license
 // stays the free taste) and permits permit_history ($9 per
 // address report, with the count + most-recent-permit taste).
-// Prices approved by Jordan 2026-12-28, gate approved 2026-12-30.
+// Prices approved 2026-12-28, gate approved 2026-12-30.
 // Audit: mcp-fleet/paid-tools-2026-12-30/PAID-TOOLS.md; build
 // receipt: mcp-fleet/paid-gate-wave1-2026-12-30/RECEIPT.md.
 // v1.2.8 (2026-12-30, paid-gate wave 1B): close the trust-page
