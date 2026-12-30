@@ -1,4 +1,4 @@
-# Pricing — Product Recall Watch (PROPOSALS, not Jordan-approved)
+# Pricing — Product Recall Watch (PROPOSALS, not yet approved)
 
 Recorded at build time, 2026-12-30. Everything below is a
 proposal in the build receipt; no price here is live billing
@@ -40,8 +40,8 @@ set by the fleet key program, not by this server).
 
 ## Rules
 
-Prices are proposals until Jordan approves them. The gate being
+Prices are proposals until the owner approves them. The gate being
 live means unpaid callers get the paid_required envelope with
-the proposed price named in it; if Jordan sets a different
+the proposed price named in it; if the owner sets a different
 figure, the change is one line in tools.js (paidPrice) plus a
 rebuild.
