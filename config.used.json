@@ -1,0 +1,36 @@
+{
+  "card_description": "Is this product under recall? FDA, CPSC and NHTSA checks, watches and alerts.",
+  "description": "This is the fleet canonical US product recall server. It answers one question fast: is this product under recall? Live recall records from FDA (food, drugs, medical devices), CPSC (consumer products) and NHTSA (vehicles), normalized into one shape with the agency link on every record. The verdict tool checks a product, brand, UPC, lot or vehicle before a seller lists it, a law firm takes a case, or an insurer prices a product line. Recall data is also served as subscribable MCP resources per category and per brand, with a changes firehose, so an agent can watch a category instead of polling. Monitoring at scale (watchlists to 500, since-date change reports) is the paid tier; single checks and search are free.",
+  "golden": {
+    "args": {
+      "query": "Vuly Play"
+    },
+    "tool": "recall_check"
+  },
+  "hostname": "recall-watch-mcp.jzeichner.workers.dev",
+  "human_url": "https://recall-watch-mcp.jzeichner.workers.dev/",
+  "instructions": "Use recall_check first when the question is whether one product, brand, UPC, lot or vehicle is under recall: it returns a yes or no verdict with the matching official records. Use recall_search to scan recall records by text, category or date across FDA, CPSC and NHTSA. Use recall_latest for the newest recalls across all sources. The same data is served as subscribable MCP resources (recalls://changes, recalls://category/<category>, recalls://brand/<brand>): subscribe and the server notifies you when a watched category or brand gains a recall. Use recall_watchlist to keep up to 5 watched products or brands on a free fleet key, and recall_monitor (paid tier) for watchlists up to 500 with since-date change reports. Built for marketplace sellers checking a SKU before listing, product-liability and consumer law firms tracking a brand, and insurers watching product lines.",
+  "lite_tools": [
+    "recall_check",
+    "recall_search",
+    "recall_latest"
+  ],
+  "name": "recall-watch-mcp",
+  "pointers": [],
+  "privacy_file": "privacy.md",
+  "resources": true,
+  "seo_description": "Check a product, brand, UPC, lot or vehicle against live FDA, CPSC and NHTSA recall records, and subscribe to a category or brand so new recalls come to your agent instead of being polled for.",
+  "seo_title": "Is this product under recall? FDA, CPSC and NHTSA recall checks and watches",
+  "skills": [
+    {
+      "content": "---\nname: recall-check-before-listing\ndescription: Use when a seller, buyer, law firm or insurer asks whether a product, brand, UPC, lot or vehicle is under recall, or wants to be told when one is recalled. Teaches the canonical flow: one recall_check verdict first, recall_search for the wider scan, then a watch (resource subscription or watchlist) when the question will be asked again.\n---\n\n## What the skill teaches\n\nWhen the question is recall status for a specific product, brand, UPC, lot code or vehicle (make, model, year); what a verdict covers (FDA enforcement reports, CPSC recalls, NHTSA vehicle campaigns) and what it cannot see (state actions, retailer-only withdrawals, recalls under a different product name). A no-match verdict is reported as no matching record in those sources, never as proof a product is safe.\n\n## Canonical call sequence\n\n1) recall_check with the strongest identifier available (UPC or lot beats a product nickname; vehicles need make, model and year). 2) recall_search when the first check is ambiguous or the question is a category scan. 3) For anything that will be re-asked: subscribe to recalls://category/<category> or recalls://brand/<brand>, or add the term to recall_watchlist; recall_monitor is the paid tier for watchlists up to 500 and since-date change reports.\n\n## Presentation rules (skill body)\n\nVerdict first, then the matching records with agency, date, hazard and the agency link. Show the source line and the as-of stamp. Name the sources searched on a no-match verdict.\n\n## Serving notes (SEP-2640)\n\n- At publish, this spec becomes a single-file `SKILL.md` (frontmatter `name` = `recall-check-before-listing`, description above, body = teaches + sequence + presentation) served at `skill://recall-check-before-listing/SKILL.md`.\n- Server advertises `io.modelcontextprotocol/skills` under `capabilities.extensions` alongside `resources`; `skills/list` and `skills/get` return the manifest (SHA-256 + size per file); files served via `resources/read`.\n- Keep it compact: one file, no references folder unless a real second file earns its place. Any content edit changes the digest and revokes persisted host approvals, so edits batch into version bumps.\n- Fleet presentation standard inherited by every skill: verdict first, source line verbatim from the server result, freshness stamp shown, paid rungs named only at the point they unlock something.\n",
+      "description": "Use when a seller, buyer, law firm or insurer asks whether a product, brand, UPC, lot or vehicle is under recall, or wants to be told when one is recalled. Teaches the canonical flow: one recall_check verdict first, recall_search for the wider scan, then a watch (resource subscription or watchlist) when the question will be asked again.",
+      "name": "recall-check-before-listing"
+    }
+  ],
+  "slug": "recall-watch",
+  "source": "US product recall records from the US Food and Drug Administration (openFDA enforcement reports for food, drugs and medical devices), the US Consumer Product Safety Commission (SaferProducts.gov recall API) and the National Highway Traffic Safety Administration (NHTSA recalls API). All three are US government public-domain sources, read live.",
+  "source_line": "Source: FDA openFDA enforcement reports, CPSC SaferProducts.gov and the NHTSA recalls API (US government public-domain data), read live at call time. A no-match result means no matching record was found in those sources; it is not a guarantee that a product is safe or unrecalled. Follow the agency link on each record before acting on it.",
+  "title": "Product Recall Watch",
+  "chassis_version": "1.3.1"
+}
